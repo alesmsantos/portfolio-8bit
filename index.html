@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alessandra Santos — Portfólio</title>
+  <!-- Fonte pixel -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">ALESSANDRA<span class="accent">.</span></h1>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html#portfolio">PORTFOLIO</a>
+        <a href="index.html#services">SERVIÇOS</a>
+        <a href="index.html#about">SOBRE</a>
+        <a href="index.html#contact">CONTATO</a>
+      </nav>
+      <button class="menu-toggle">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h2 class="hero-title gameboy">Olá, eu sou <span class="name">Alessandra</span></h2>
+          <p class="hero-sub">Desenvolvedora Web • Designer • Engenheira DevOps</p>
+          <div class="hero-cta">
+            <a href="https://www.behance.net/alesmsantos" class="btn">VER PORTFOLIO</a>
+            <a href="https://www.linkedin.com/in/alessandrasantoss/" class="btn ghost">CONTRATE</a>
+          </div>
+        </div>
+        <div class="hero-canvas">
+          <img src="assets/hero-placeholder.png" alt="Ilustração 8-bit" class="pixel-img"/>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="section portfolio">
+      <div class="container">
+        <h3 class="section-title">Portfólio</h3>
+        <p class="section-sub">Projetos em Web, Design e Automação DevOps</p>
+        <div class="grid" id="projectsGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="services" class="section services">
+      <div class="container">
+        <h3 class="section-title">Serviços</h3>
+        <div class="services-grid">
+          <div class="service">
+            <h4>Desenvolvimento Web</h4>
+            <p>Sites, SPAs, PWA, otimização de performance e acessibilidade.</p>
+          </div>
+          <div class="service">
+            <h4>Design</h4>
+            <p>Identidade visual, UI/UX, protótipos e ilustrações estilo pixel art.</p>
+          </div>
+          <div class="service">
+            <h4>DevOps</h4>
+            <p>CI/CD, infraestrutura como código, monitoramento e automações.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about">
+      <div class="container">
+        <h3 class="section-title">Sobre mim</h3>
+        <div class="about-inner">
+          <div class="about-text">
+            <p>Com formação em Análise e Desenvolvimento de Sistemas e especializações em Cybersecurity e Engenharia de Software. Tenho grande interesse por desenvolvimento web, segurança da informação e tecnologias que transformam ideias em soluções reais.<br>
+
+<br>Atualmente, estou estruturando minha carreira na área de engenharia de software e cibersegurança, aplicando conhecimentos em projetos próprios e me desenvolvendo constantemente em temas como DevOps, programação orientada a objetos, redes, cloud e metodologias ágeis.<br>
+
+<br> Tenho perfil autodidata, foco em resultados e facilidade para trabalhar em equipe. Busco oportunidades onde eu possa colaborar com inovação, segurança e qualidade no desenvolvimento de soluções tecnológicas.</p>
+            <ul>
+              <li>Stack: HTML, CSS, JavaScript, React, Node.js</li>
+              <li>Ferramentas: Docker, Git, Azure, GitHub Actions</li>
+            </ul>
+          </div>
+          <div class="about-photo">
+            <img src="assets/avatar-placeholder.png" alt="Avatar" class="pixel-img"/>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="container">
+        <h3 class="section-title">Contato</h3>
+        <p>Interessado em trabalhar junto? Me envie uma mensagem.</p>
+        <!-- Formulário integrado com Formspree: substitua SEU_ENDPOINT pelo endpoint que você receberá ao criar o formulário no Formspree -->
+        <form id="contactForm" action="https://formspree.io/f/SEU_ENDPOINT" method="POST" class="contact-form">
+          <label class="sr-only" for="name">Seu nome</label>
+          <input type="text" name="name" id="name" placeholder="Seu nome" required />
+          <label class="sr-only" for="email">Seu email</label>
+          <input type="email" name="email" id="email" placeholder="Seu email" required />
+          <label class="sr-only" for="message">Mensagem</label>
+          <textarea name="message" id="message" placeholder="Como posso ajudar?" required></textarea>
+          <button type="submit" class="btn">ENVIAR</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Desenvolvido por Alessandra Santos</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

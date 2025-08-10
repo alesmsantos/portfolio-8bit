@@ -1,0 +1,216 @@
+:root{
+  --bg:#0b0b17;
+  --paper:#0f1724;
+  --accent:#9b59ff;
+  --text:#e6e6e6;
+  --maxw:1100px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;padding:0}
+body{
+  font-family:'Press Start 2P',monospace;
+  background: linear-gradient(180deg,var(--bg),#071023);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  background-image: url('assets/fundo-escritorio-retro.png.png'); /* coloque o caminho certo */
+    background-repeat: repeat; /* repete o padrão */
+    background-size: auto; /* mantém o tamanho original do pixel art */
+    background-attachment: fixed; /* fundo fixo enquanto rola */
+    background-color: #000; /* cor de fundo base, caso a imagem demore a carregar */
+    
+}
+
+.container{max-width:var(--maxw);margin:0 auto;padding:24px}
+.scanline{position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);background-size:100% 4px;mix-blend-mode:overlay;z-index:0}
+.site-header{position:fixed;top:0;left:0;right:0;background:rgba(3,3,10,0.6);backdrop-filter:blur(4px);z-index:40;border-bottom:3px solid rgba(255,255,255,0.03)}
+.header-inner{display:flex;align-items:center;gap:12px}
+.logo{font-size:20px;margin:12px 0;color:var(--text)}
+.logo .accent{color:var(--accent)}
+.main-nav{margin-left:auto;display:flex;gap:18px}
+.main-nav a{color:var(--text);text-decoration:none;font-size:11px;letter-spacing:1px}
+.menu-btn{display:none;background:transparent;border:0;color:var(--text);font-size:20px}
+
+/* HERO */
+.hero{padding-top:120px;padding-bottom:60px}
+.hero-inner{display:grid;grid-template-columns:1fr 360px;align-items:center;gap:20px}
+.hero-title{font-size:22px;margin:0}
+.hero-sub{font-size:10px;opacity:0.95}
+.hero-cta{margin-top:18px}
+.btn{display:inline-block;padding:12px 18px;border-radius:8px;background:var(--accent);color:#0b0b17;text-decoration:none;font-size:11px}
+.btn.ghost{background:transparent;border:2px solid var(--accent);color:var(--text)}
+.hero-canvas{justify-self:end}
+.pixel-img{image-rendering:pixelated;max-width:100%;height:auto;border:4px solid rgba(255,255,255,0.03);background:linear-gradient(180deg,#071426,#09102a)}
+
+/* PORTFÓLIO */
+.section{padding:60px 0}
+.section-title{font-size:14px;margin:0 0 12px}
+.section-sub{font-size:10px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:8px;text-align:center;border:1px solid rgba(255,255,255,0.03)}
+.card-title{font-size:11px;margin:10px 0}
+.card-desc{font-size:10px;margin:8px 0}
+.card-link{display:inline-block;padding:8px 12px;font-size:10px;border-radius:6px;background:var(--accent);color:#070717;text-decoration:none}
+.card img{width:100%;height:auto;border-radius:6px}
+
+.services-grid{display:flex;gap:12px}
+.service{flex:1;padding:16px;background:rgba(255,255,255,0.02);border-radius:8px}
+
+.about-inner{display:flex;align-items:center;gap:18px}
+.about-photo img{width:160px}
+
+.contact-form{display:flex;flex-direction:column;gap:8px;max-width:520px}
+.contact-form input,.contact-form textarea{padding:12px;border-radius:6px;border:2px solid rgba(255,255,255,0.03);background:transparent;color:var(--text);font-family:inherit}
+.contact-form textarea{min-height:120px}
+
+.site-footer{padding:18px 0;text-align:center;border-top:1px solid rgba(255,255,255,0.03);margin-top:40px}
+
+/* small helpers */
+.sr-only{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+
+/* Responsividade */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .main-nav{display:none}
+  .menu-btn{display:block;margin-left:auto}
+}
+@media(max-width:520px){
+  .grid{grid-template-columns:1fr}
+}
+
+/* Animações 8-bit - usando steps() para sensação 'gameboy' */
+@keyframes steps-flicker{
+  0%{opacity:1}
+  50%{opacity:0.85}
+  100%{opacity:1}
+}
+.gameboy{animation:steps-flicker 1s steps(2, end) infinite}
+.pixel-img{animation:steps-flicker 2.4s steps(3, end) infinite}
+.card{transition:transform 160ms steps(2), box-shadow 160ms steps(2)}
+.card:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(0,0,0,0.45)}
+
+/* Reinforce pixel rendering for images on some browsers */
+img{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-rendering:crisp-edges}
+
+/* ===== Menu retrô animado ===== */
+nav ul {
+    transition: transform 0.3s steps(4, end), opacity 0.3s steps(4, end);
+    transform-origin: top;
+}
+nav ul.closed {
+    transform: scaleY(0);
+    opacity: 0;
+}
+nav ul.open {
+    transform: scaleY(1);
+    opacity: 1;
+}
+
+/* ===== Fim do menu retrô animado ===== */
+
+/*===== Mouse retrô =====*/
+
+nav ul {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s steps(4);
+}
+
+nav ul.open {
+  max-height: 300px; /* altura suficiente para todos os itens */
+}
+
+nav ul.closed {
+  max-height: 0;
+}
+
+/* ===== Fim do mouse retrô ===== */
+
+/* ===== Botões retrô com efeito de clique ===== */
+button, .btn, input[type="submit"] {
+    image-rendering: pixelated;
+    border: 3px solid #000;
+    background-color: #f4d35e;
+    box-shadow: 3px 3px 0px #000;
+    transition: transform 0.1s steps(2, end), box-shadow 0.1s steps(2, end);
+    
+}
+
+button:active, .btn:active, input[type="submit"]:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+}
+/* ===== Fim dos botões retrô ===== */
+
+/* ===== Efeito de hover retrô nos cards ===== */
+.portfolio-card {
+    transition: transform 0.2s steps(3, end), filter 0.2s steps(3, end);
+}
+.portfolio-card:hover {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+}
+/* ===== Fim do efeito de hover retrô nos cards ===== */
+
+.menu-toggle {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 18px;
+  background: #333;
+  color: #fff;
+  border: 2px solid #fff;
+  padding: 8px 12px;
+  cursor: url('assets/cursor-8bit.png'), auto;
+  transition: background 0.2s steps(3);
+}
+
+.menu-toggle:hover {
+  background: #555;
+}
+
+.menu-toggle:active {
+  background: #222;
+}
+
+/* Cursor padrão */
+body {
+  cursor: url('assets/cursor-8bit.png'), auto;
+}
+
+/* Cursor quando clicar */
+body.clicking {
+  cursor: url('assets/cursor-8bit-click.png'), auto;
+}
+
+/* Imagem de fundo dos Blocos */
+
+.sobre {
+  background-image: url('assets/bg-sobre.png');
+  background-size: cover; /* Preenche toda a área */
+  background-position: center;
+}
+
+.portfolio {
+  background-image: url('assets/bg-portfolio.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.contato {
+  background-image: url('assets/bg-contato.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.serviços {
+  background-image: url('assets/bg-serviços.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.sobre, .portfolio, .contato, .serviços {
+  background-repeat: repeat; /* repete a textura */
+  background-size: auto; /* mantém pixels sem distorção */
+  image-rendering: pixelated; /* deixa os pixels nítidos */
+}
+
+/* Fim da imagem de fundo dos Blocos */
